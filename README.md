@@ -1,5 +1,12 @@
 # OmniRegex Engine
 
+OmniRegex is an experimental C regex-engine implementation. It explores a small regular-expression grammar, tokenization, parsing, and matching using custom data structures.
+
+## Scope and limitations
+
+This is not a drop-in replacement for PCRE, POSIX regex, or a production regex library. Only syntax implemented by the lexer/parser and covered by tests is supported. Complexity, worst-case runtime, Unicode behavior, and memory safety require separate validation before use with untrusted patterns or input.
+
+
 OmniRegex Engine is a rigorous, industrial-grade C11 regular expression compiler and matching subsystem designed specifically for systems engineers and compiler authors who require predictable, bounded latency and immunity to catastrophic backtracking (ReDoS). Standard regex engines based on backtracking (NFA execution with backtracking or PCRE-style recursive matching) are vulnerable to exponential time explosion when presented with ambiguous or heavily nested patterns combined with adversarial strings. OmniRegex solves this by compiling regular expressions into deterministic finite automata (DFA) through a strict pipeline: Lexer -> Recursive Descent Parser -> Abstract Syntax Tree (AST) -> Thompson NFA Construction -> Powerset Construction (NFA to DFA) -> Hopcroft State Minimization -> Bytecode / Transition Table Execution.
 
 ## Architecture
